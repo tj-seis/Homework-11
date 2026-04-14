@@ -27,3 +27,91 @@ data(airports)
 ```
 
 ### Frequency Table
+
+```{r}
+flights_freq <- flights %>% count(origin, dest)
+
+head(flights_freq) %>% kable()
+```
+
+^[Problem 1 Complete]
+
+### Latitude and Longitude
+
+##### Origin
+
+```{r}
+flights_freq <- flights_freq %>% left_join(airports %>% select(faa, lat, lon), join_by(origin == faa))
+
+flights_freq <- flights_freq %>% rename(origin_lat = lat, origin_lon = lon)
+```
+
+^[Problem 2 Complete]
+
+##### Destination
+
+```{r}
+flights_freq <- flights_freq %>% left_join(airports %>% select(faa, lat, lon), join_by(dest == faa))
+
+flights_freq <- flights_freq %>% rename(dest_lat = lat, dest_lon = lon)
+```
+
+^[Problem 3 Complete]
+
+### US Map
+
+```{r}
+ggplot() +
+  geom_polygon(
+    data = map_data("state") ,
+    mapping = aes(x = long, y = lat, group = group),
+    fill = NA, color = "gray"
+  ) +
+  coord_fixed(1.3)
+```
+
+^[Problem 4 Complete]
+
+### Plotting Flights
+
+```{r}
+ggplot() +
+  geom_polygon(
+    data = map_data("state") ,
+    mapping = aes(x = long, y = lat, group = group),
+    fill = NA, color = "gray"
+  ) +
+  coord_fixed(1.3) +
+  geom_segment(data = flights_freq, mapping = aes(
+    x = origin_lon,
+    y = origin_lat,
+    xend = dest_lon,
+    yend = dest_lat,
+    alpha = n
+  ))
+```
+
+^[Problem 5 Complete]
+
+##### Filter out flights that leave the continental US
+
+```{r}
+flights_filter <- flights_freq %>% filter(dest_lon > -130)
+
+ggplot() +
+  geom_polygon(
+    data = map_data("state") ,
+    mapping = aes(x = long, y = lat, group = group),
+    fill = NA, color = "gray"
+  ) +
+  coord_fixed(1.3) +
+  geom_segment(data = flights_filter, mapping = aes(
+    x = origin_lon,
+    y = origin_lat,
+    xend = dest_lon,
+    yend = dest_lat,
+    alpha = n
+  ))
+```
+
+^[Problem 6 Complete]
