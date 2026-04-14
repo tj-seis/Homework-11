@@ -1,0 +1,29 @@
+---
+title: "Homework 11"
+author: "T.J. Seislove"
+date: "4/14/2026"
+output: 
+  html_document:
+      code_folding: hide
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+library(tidyverse)
+library(mosaic)
+library(janitor)
+library(knitr)
+library(nycflights13)
+library(maps)
+```
+
+# NYC Flights Data
+
+### Data Import
+
+```{r}
+data(flights)
+data(airports)
+```
+
+### Frequency Table
